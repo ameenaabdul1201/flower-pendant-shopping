@@ -10,7 +10,11 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+<<<<<<< HEAD
+ActiveRecord::Schema[7.0].define(version: 2023_04_17_161015) do
+=======
 ActiveRecord::Schema[7.0].define(version: 2023_04_17_022625) do
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -42,6 +46,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_022625) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+<<<<<<< HEAD
+=======
   create_table "birth_months", force: :cascade do |t|
     t.string "month"
     t.string "shape"
@@ -66,6 +72,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_022625) do
     t.datetime "updated_at", null: false
   end
 
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
   create_table "payments", force: :cascade do |t|
     t.integer "card_number"
     t.string "cardholder_name"
@@ -75,6 +82,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_022625) do
     t.datetime "updated_at", null: false
   end
 
+<<<<<<< HEAD
+=======
   create_table "products", force: :cascade do |t|
     t.string "product_name"
     t.integer "product_price"
@@ -83,6 +92,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_022625) do
     t.datetime "updated_at", null: false
   end
 
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false

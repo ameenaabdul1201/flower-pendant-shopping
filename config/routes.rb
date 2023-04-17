@@ -1,7 +1,14 @@
 Rails.application.routes.draw do
   devise_for :users
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  
+  get 'customize', to: 'pages#customize', as: 'customize'
+  get 'mywishlist', to: 'pages#wishlist', as: 'wishlist'
+  get 'payment', to: 'pages#payment', as: 'payment'
+  post 'payment', to: 'pages#createpayment'
+  get 'previousorders', to: 'pages#previousorders', as: 'previousorders'
 
+<<<<<<< HEAD
+=======
   # Defines the root path route ("/")
   # root "articles#index"
   get 'admin_home' , to: 'pages#admin_home' , as: 'admin_home'
@@ -18,4 +25,5 @@ Rails.application.routes.draw do
   get 'mycart', to: 'pages#cart', as: 'cart'
   get 'donate', to: 'pages#donate', as: 'donate'
   get 'sizechart', to: 'pages#sizechart', as: 'sizechart'
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
 end
