@@ -1,0 +1,17 @@
+<h2 style='margin:5% 0% 0% 0%'>Gift Message</h2>
+<div class="container" style="border-style:solid;  border: 5px solid #ebede9; margin: 6% 0%">
+    <div class="row" style = 'padding : 3%'>
+        <div class= "col-sm-6", style='margin : 10% -5%'>
+                <%= image_tag 'giftmessage.jpeg',class: 'w-100 d-block mx-auto', style: 'max-width: 25rem;'%>
+        </div>
+
+        <div class="col-sm-6">
+            <p style= 'margin: 20% 20% 0% 0%; font-size : 20px'>
+            <%= bootstrap_form_with model: @giftmessage, url: giftmessage_path, method: :post, data: { turbo: false } do |f| %>
+                <%= f.text_area :gift_message%>
+                <%= f.text_field :recipient_name %>
+                <%= f.submit "Add Gift Message"%>
+            <% end %>
+            </p>
+        </div>
+</div>
