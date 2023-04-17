@@ -1,0 +1,19 @@
+<h2 style='margin:5% 0% 0% 0%'>Donate</h2>
+<div class="container" style="border-style:solid;  border: 5px solid #ebede9; margin: 6% 0%">
+    <div class="row" style = 'padding : 3%'>
+        <div class= "col-sm-6", style='margin : 10% -5%'>
+                <%= image_tag 'donate.png',class: 'w-100 d-block mx-auto', style: 'max-width: 25rem;'%>
+        </div>
+
+        <div class="col-sm-6">
+            <p style= 'margin: 10% 0% 0% 0%; font-size : 20px'>
+                <%= bootstrap_form_with model: @donate, url: donate_path, method: :post, data: { turbo: false } do |f| %>
+                    <%= f.text_field :name%>
+                    <%= f.text_area :feedback %>
+                    <%= f.number_field :amount %>
+                    <%= f.submit "Donate"%>
+                <% end %>
+            </p>
+        <div class="col-sm-6">
+            <%= link_to "Back to Cart", cart_path %> 
+        </div>

@@ -1,0 +1,26 @@
+<div class="container" style="border-style:solid;  border: 3px solid #ebede9; margin: 10% 0% 2% 0%">
+    <div class="row" style = 'padding : 2%'>
+        <div class= "col-sm-2">
+            <%= image_tag '1.0.jpg',class: 'w-100 d-block mx-auto', style: 'max-width: 20rem;'%>
+        </div>
+
+        <div class="col-sm-2">
+            <p style= 'margin: 0% 0% 0% 0%; color: #5fafb5; font-size : 20px'>
+                <b>Product Name</b>
+            </p>
+
+            <p style='font-size : 20px; color: #4d423d'> 
+                <%=%>$
+            </p>
+
+            <p style='font-size : 20px; color: #4d423d'> 
+                <%=%>Quantity :
+            </p>
+        </div>
+    </div>
+</div>
+
+<div style= 'float:right'><%= link_to "Buy now", class: 'btn btn-primary'%> </div> <br/>
+<div style= 'float:right'><%= link_to "Add a gift message", giftmessage_path, class: 'btn btn-secondary'%> </div>
+<div class="col-sm-6"><%= link_to "Back to shop", items_path%> </div>
+

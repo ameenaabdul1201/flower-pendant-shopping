@@ -5,3 +5,29 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+Product.create!(
+    product_name: 'Oval framed red rose pendant',
+    product_price: 30,
+    quantity: 1  
+  )
+Product.create!(
+    product_name: 'Moon framed purple daisy pendant',
+    product_price: 50,
+    quantity: 1
+)
+Product.create!(
+    product_name: 'Diamond framed Chrysanthemum pendant',
+    product_price: 50,
+    quantity: 1
+  )
+Product.create!(
+    product_name: 'Heart framed red rose pendant',
+    product_price: 50,
+    quantity: 1
+)
+Product.create!(
+    product_name: 'Diamond framed Chrysanthemum pendant',
+    product_price: 50,
+    quantity: 1
+)
+
