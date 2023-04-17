@@ -1,0 +1,7 @@
+<h1>Create New Item</h1>
+<%= bootstrap_form_with model: @product, url: new_product_path, method: :post, data: { turbo: false } do |f| %>
+    <%= f.text_field :product_name%>
+    <%= f.number_field :product_price %>
+    <%= f.number_field :quantity %>
+    <%= f.submit "Create new product" %>
+<% end %>

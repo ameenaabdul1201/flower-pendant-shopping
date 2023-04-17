@@ -1,4 +1,53 @@
 class PagesController < ApplicationController
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+def admin_home
+        render :adminhome
+    end
+    def product_details
+        @product_details = Product.all
+        render :product_details
+end
+def edit
+    @product = Product.find(params[:id])
+    render :productedit
+end
+def update 
+    @product = Product.find(params[:id])
+    if @product.update(params.require(:product).permit(:product_price, :quantity))
+        flash[:success] = 'Product Updation Successful!'
+        redirect_to product_details_url
+    else
+        flash.now[:error] = 'product updation failed'
+        render :edit, status: :unprocessable_entity
+    end
+end
+def newproduct
+    @product = Product.new 
+    render :newproduct
+end
+def createproduct
+    @product = Product.new(params.require(:product).permit(:product_name,:product_price,:quantity))
+    if @product.save
+          flash[:success] = 'Product Creation Successful!'
+          redirect_to product_details_url
+        else
+          flash.now[:error] = 'product creation failed'
+          render :newproduct, status: :unprocessable_entity
+        end
+    end
+    def destroy
+        @product = Product.find(params[:id])
+        @product.destroy
+        flash[:success] = 'The item was successfully destroyed.'
+        redirect_to product_details_url, status: :see_other
+    end
+  
+def items
+=======
+<<<<<<< HEAD
+>>>>>>> 275291f115c89012317b82471d1e04d6f55b6de3
     def customize
         render :customize
     end
@@ -29,6 +78,7 @@ class PagesController < ApplicationController
 
 
     def items
+>>>>>>> ba9bf91bcbb0332b2fd0b312d7aeede486ac2238
         @items = Product.all
         render :items
     end
@@ -57,4 +107,5 @@ class PagesController < ApplicationController
     def sizechart
         render :sizechart
     end
+
 end
