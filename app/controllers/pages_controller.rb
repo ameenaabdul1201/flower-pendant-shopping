@@ -1,5 +1,13 @@
-class PagesController < ApplicationController
-<<<<<<< HEAD
+class PagesController < ApplicationController 
+    def home
+        render :home 
+    end
+    def giftmessage
+        @giftmessage = GiftMessage.new
+        render :giftmessage
+    end
+end
+
 def admin_home
         render :adminhome
     end
@@ -42,9 +50,6 @@ def createproduct
         redirect_to product_details_url, status: :see_other
     end
   
-def items
-=======
-<<<<<<< HEAD
     def customize
         render :customize
     end
@@ -73,10 +78,9 @@ def items
         render :previousorders
     end
 end
-=======
+
 
     def items
->>>>>>> ba9bf91bcbb0332b2fd0b312d7aeede486ac2238
         @items = Product.all
         render :items
     end
@@ -107,4 +111,4 @@ end
     end
 
 end
->>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
+

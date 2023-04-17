@@ -10,9 +10,17 @@
 #
 
 one:
+
+  gift_message: MyString
+  recipient_name: MyString
+
+two:
+  gift_message: MyString
+  recipient_name: MyString
   recipient_name: MyString
   gift_message: MyString
 
 two:
   recipient_name: MyString
   gift_message: MyString
+
