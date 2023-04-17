@@ -1,0 +1,42 @@
+<div class="container" style="border-style:solid;  border: 5px solid #ebede9; margin: 10% 0% 1% 0%">
+    <div class="row" style = 'padding : 8%'>
+        <div class= "col-sm-6">
+            <%= image_tag '1.0.jpg',class: 'w-100 d-block mx-auto', style: 'max-width: 20rem;'%>
+        </div>
+
+        <div class="col-sm-6">
+            <p style= 'margin: 0% 0% 0% 0%; color: #5fafb5; font-size : 25px'>
+                <b><%=@page.product_name%></b>
+            </p>
+
+            <p style='font-size : 22px; color: #4d423d'> 
+                <b><%=@page.product_price%>$</b> 
+            </p>
+
+            <p>
+                <%= form_with model: @item, url: items_path, method: :post, data: { turbo: false } do |f| %>
+                    <b>Quantity : </b> <%= f.number_field :quantity %>
+                <%end%>
+            </p>
+
+            <hr style='margin : 10% 0%; border-width:3px' /> 
+
+            <div class="row" style='margin : 0% 20%' >
+                <div class="col-sm-6"><%= link_to "Add to Cart",cart_path, class: 'btn btn-primary'%> </div>
+                <div class="col-sm-6"><%= link_to "Wishlist",wishlist_path,class: 'btn btn-primary'%></div>
+            </div>
+            <br/>
+
+            <div class="row" style='margin : 0% 35%' >
+                <div class="col-sm-6"><%= link_to "Customize",class: 'btn btn-secondary'%> </div>
+            </div>
+
+        </div>
+
+    </div>
+    
+</div>
+
+<div>
+<%= link_to "Continue Shopping", items_path%> 
+</div> 

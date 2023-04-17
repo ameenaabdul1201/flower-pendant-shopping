@@ -1,5 +1,5 @@
 class PagesController < ApplicationController
-    def admin_home
+def admin_home
         render :adminhome
     end
     def product_details
@@ -40,5 +40,35 @@ def createproduct
         flash[:success] = 'The item was successfully destroyed.'
         redirect_to product_details_url, status: :see_other
     end
+  
+def items
+        @items = Product.all
+        render :items
+    end
 
+    def show
+        @page = Product.find(params[:id])
+        render :show
+    end
+
+    def birthmonth
+        render :birthmonth
+    end
+
+    def cart 
+        render :cart
+
+    end
+
+
+    def donate
+        @donate = Donate.new
+        render :donate
+    end
+
+
+    def sizechart
+        render :sizechart
+    end
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
 end
