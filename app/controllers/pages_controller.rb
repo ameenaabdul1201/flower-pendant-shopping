@@ -2,47 +2,53 @@ class PagesController < ApplicationController
     def home
         render :home 
     end
+
     def giftmessage
         @giftmessage = GiftMessage.new
         render :giftmessage
     end
-end
 
-def admin_home
+    def admin_home
         render :adminhome
     end
+    
     def product_details
         @product_details = Product.all
         render :product_details
-end
-def edit
-    @product = Product.find(params[:id])
-    render :productedit
-end
-def update 
-    @product = Product.find(params[:id])
-    if @product.update(params.require(:product).permit(:product_price, :quantity))
-        flash[:success] = 'Product Updation Successful!'
-        redirect_to product_details_url
-    else
-        flash.now[:error] = 'product updation failed'
-        render :edit, status: :unprocessable_entity
     end
-end
-def newproduct
-    @product = Product.new 
-    render :newproduct
-end
-def createproduct
-    @product = Product.new(params.require(:product).permit(:product_name,:product_price,:quantity))
-    if @product.save
-          flash[:success] = 'Product Creation Successful!'
-          redirect_to product_details_url
+    
+    def edit
+        @product = Product.find(params[:id])
+        render :productedit
+    end
+
+    def update 
+        @product = Product.find(params[:id])
+        if @product.update(params.require(:product).permit(:product_price, :quantity))
+            flash[:success] = 'Product Updation Successful!'
+            redirect_to product_details_url
+        else
+            flash.now[:error] = 'product updation failed'
+            render :edit, status: :unprocessable_entity
+        end
+    end
+
+    def newproduct
+        @product = Product.new 
+        render :newproduct
+    end
+
+    def createproduct
+        @product = Product.new(params.require(:product).permit(:product_name,:product_price,:quantity))
+        if @product.save
+            flash[:success] = 'Product Creation Successful!'
+            redirect_to product_details_url
         else
           flash.now[:error] = 'product creation failed'
           render :newproduct, status: :unprocessable_entity
         end
     end
+
     def destroy
         @product = Product.find(params[:id])
         @product.destroy
@@ -77,8 +83,6 @@ def createproduct
     def previousorders
         render :previousorders
     end
-end
-
 
     def items
         @items = Product.all

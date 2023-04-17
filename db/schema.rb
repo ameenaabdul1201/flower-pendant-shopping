@@ -10,6 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+ActiveRecord::Schema[7.0].define(version: 2023_04_17_022625) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -41,11 +42,6 @@
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-
-  create_table "gift_messages", force: :cascade do |t|
-    t.string "gift_message"
-    t.string "recipient_name"
-
   create_table "birth_months", force: :cascade do |t|
     t.string "month"
     t.string "shape"
@@ -70,7 +66,6 @@
     t.datetime "updated_at", null: false
   end
 
-
   create_table "payments", force: :cascade do |t|
     t.integer "card_number"
     t.string "cardholder_name"
@@ -80,16 +75,13 @@
     t.datetime "updated_at", null: false
   end
 
-
   create_table "products", force: :cascade do |t|
     t.string "product_name"
     t.integer "product_price"
     t.integer "quantity"
-
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
-
 
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
