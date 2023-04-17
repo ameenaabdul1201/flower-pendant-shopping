@@ -1,0 +1,10 @@
+<h1>Make Payment</h1>
+<%= bootstrap_form_with model: @payment, url: payment_path, method: :post, data: { turbo: false } do |f| %>
+    <%= f.number_field :card_number %>
+    <%= f.text_field :cardholder_name%>
+    <%= f.date_field :expiry_date%>
+    <%= f.number_field :security_number%>
+    <%= f.submit "Make Payment", class: 'btn btn-primary' %>
+<% end %>
+<br/>
+<div><%= link_to "Back to Checkout"%></div>
