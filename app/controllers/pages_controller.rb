@@ -1,7 +1,20 @@
+<<<<<<< HEAD
 class PagesController < ApplicationController
 <<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+class PagesController < ApplicationController 
+    def home
+        render :home 
+    end
+    def giftmessage
+        @giftmessage = GiftMessage.new
+        render :giftmessage
+    end
+end
+
+>>>>>>> 796758f06df0f71f28472421f7124de758fd2221
 def admin_home
         render :adminhome
     end
@@ -44,10 +57,13 @@ def createproduct
         redirect_to product_details_url, status: :see_other
     end
   
+<<<<<<< HEAD
 def items
 =======
 <<<<<<< HEAD
 >>>>>>> 275291f115c89012317b82471d1e04d6f55b6de3
+=======
+>>>>>>> 796758f06df0f71f28472421f7124de758fd2221
     def customize
         render :customize
     end
@@ -75,10 +91,13 @@ def items
     def previousorders
         render :previousorders
     end
+<<<<<<< HEAD
+=======
+end
+>>>>>>> 796758f06df0f71f28472421f7124de758fd2221
 
 
     def items
->>>>>>> ba9bf91bcbb0332b2fd0b312d7aeede486ac2238
         @items = Product.all
         render :items
     end
@@ -109,3 +128,7 @@ def items
     end
 
 end
+<<<<<<< HEAD
+=======
+
+>>>>>>> 796758f06df0f71f28472421f7124de758fd2221

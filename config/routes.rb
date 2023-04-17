@@ -9,6 +9,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "articles#index"
+  get 'home', to: 'pages#home', as: 'home'
+  get 'giftmessage', to: 'pages#giftmessage', as: 'giftmessage'
   get 'admin_home' , to: 'pages#admin_home' , as: 'admin_home'
   get 'product_details', to: 'pages#product_details', as: 'product_details'
   get 'product_details/:id/edit', to: 'pages#edit', as: 'edit_product'
@@ -23,4 +25,7 @@ Rails.application.routes.draw do
   get 'mycart', to: 'pages#cart', as: 'cart'
   get 'donate', to: 'pages#donate', as: 'donate'
   get 'sizechart', to: 'pages#sizechart', as: 'sizechart'
+<<<<<<< HEAD
 end
+=======
+>>>>>>> 796758f06df0f71f28472421f7124de758fd2221
