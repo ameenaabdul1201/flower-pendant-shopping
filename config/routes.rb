@@ -7,8 +7,6 @@ Rails.application.routes.draw do
   post 'payment', to: 'pages#createpayment'
   get 'previousorders', to: 'pages#previousorders', as: 'previousorders'
 
-<<<<<<< HEAD
-=======
   # Defines the root path route ("/")
   # root "articles#index"
   get 'items' , to: 'pages#items' , as: 'items'
@@ -17,5 +15,4 @@ Rails.application.routes.draw do
   get 'mycart', to: 'pages#cart', as: 'cart'
   get 'donate', to: 'pages#donate', as: 'donate'
   get 'sizechart', to: 'pages#sizechart', as: 'sizechart'
->>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
 end

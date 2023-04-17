@@ -1,5 +1,4 @@
 class PagesController < ApplicationController
-<<<<<<< HEAD
     def customize
         render :customize
     end
@@ -27,8 +26,7 @@ class PagesController < ApplicationController
     def previousorders
         render :previousorders
     end
-end
-=======
+
 
     def items
         @items = Product.all
@@ -60,4 +58,3 @@ end
         render :sizechart
     end
 end
->>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
