@@ -70,5 +70,5 @@ def items
     def sizechart
         render :sizechart
     end
->>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
+
 end
