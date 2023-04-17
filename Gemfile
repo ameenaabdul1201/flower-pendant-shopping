@@ -92,3 +92,7 @@ gem 'bootstrap_form', '~> 5.1'
 
 # User Authentication framework
 gem 'devise'
+
+gem 'font-awesome-sass'
+
+gem 'bootstrap-icons-helper'
