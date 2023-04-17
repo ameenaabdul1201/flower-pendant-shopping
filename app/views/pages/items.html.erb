@@ -1,0 +1,20 @@
+<div> 
+    <%= image_tag 'text.png', class: 'w-100', style: 'max-width: 10rem; margin: 3% 0% 0% 0%'%>
+</div>
+<br/>
+
+<div class="container-fluid mt-3", style='text-align:center'> 
+        <div class="row">
+            <% @items.each do |item| %>
+                <div class="col-sm-3">
+                    <%= image_tag '1.0.jpg',class: 'w-100 d-block mx-auto', style: 'max-width: 13rem;'%>
+                    <p style= 'margin: 0% 0% 0% 0%'> 
+                        <%= link_to item.product_name, item_path(item) %>
+                    </p>
+                    <p> <b><%= item.product_price%>$</b> </p>
+                </div>
+            <% end %>
+        </div>
+</div>
+
+

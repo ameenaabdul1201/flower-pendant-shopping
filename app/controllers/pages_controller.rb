@@ -1,4 +1,5 @@
 class PagesController < ApplicationController
+<<<<<<< HEAD
     def customize
         render :customize
     end
@@ -27,3 +28,36 @@ class PagesController < ApplicationController
         render :previousorders
     end
 end
+=======
+
+    def items
+        @items = Product.all
+        render :items
+    end
+
+    def show
+        @page = Product.find(params[:id])
+        render :show
+    end
+
+    def birthmonth
+        render :birthmonth
+    end
+
+    def cart 
+        render :cart
+
+    end
+
+
+    def donate
+        @donate = Donate.new
+        render :donate
+    end
+
+
+    def sizechart
+        render :sizechart
+    end
+end
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a

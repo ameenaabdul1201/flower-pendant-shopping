@@ -14,11 +14,19 @@
 one:
   card_number: 1
   cardholder_name: MyString
+<<<<<<< HEAD
   expiration_date: 2023-04-17
+=======
+  expiration_date: 2023-04-16
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
   security_number: 1
 
 two:
   card_number: 1
   cardholder_name: MyString
+<<<<<<< HEAD
   expiration_date: 2023-04-17
+=======
+  expiration_date: 2023-04-16
+>>>>>>> a57e58c1364e48a1822682c79c11fd17af55d98a
   security_number: 1
