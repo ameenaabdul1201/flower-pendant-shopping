@@ -24,8 +24,7 @@ Rails.application.routes.draw do
   get 'birthmonth' , to: 'pages#birthmonth', as: 'birthmonth'
   get 'mycart', to: 'pages#cart', as: 'cart'
   get 'donate', to: 'pages#donate', as: 'donate'
+  post 'donate', to: 'pages#adddonate'
   get 'sizechart', to: 'pages#sizechart', as: 'sizechart'
-<<<<<<< HEAD
+
 end
-=======
->>>>>>> 796758f06df0f71f28472421f7124de758fd2221
