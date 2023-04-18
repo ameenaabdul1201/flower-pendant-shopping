@@ -1,10 +1,10 @@
 class PagesController < ApplicationController 
+
     def home
         render :home 
     end
 
     def giftmessage
-        @giftmessage = GiftMessage.new
         render :giftmessage
     end
 
@@ -55,7 +55,7 @@ class PagesController < ApplicationController
         flash[:success] = 'The item was successfully destroyed.'
         redirect_to product_details_url, status: :see_other
     end
-  
+
     def customize
         render :customize
     end
@@ -100,7 +100,6 @@ class PagesController < ApplicationController
 
     def cart 
         render :cart
-
     end
 
 
@@ -127,4 +126,3 @@ class PagesController < ApplicationController
     end
 
 end
-
