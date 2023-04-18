@@ -1,25 +1,14 @@
-<<<<<<< HEAD
-class PagesController < ApplicationController
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
 class PagesController < ApplicationController 
+
     def home
         render :home 
     end
 
     def giftmessage
-        @giftmessage = GiftMessage.new
         render :giftmessage
     end
 
-<<<<<<< HEAD
->>>>>>> 796758f06df0f71f28472421f7124de758fd2221
-def admin_home
-=======
     def admin_home
->>>>>>> 7def8cf46bd3bde5bcbd1284de6e77d4df1ab5e7
         render :adminhome
     end
 
@@ -66,14 +55,7 @@ def admin_home
         flash[:success] = 'The item was successfully destroyed.'
         redirect_to product_details_url, status: :see_other
     end
-  
-<<<<<<< HEAD
-def items
-=======
-<<<<<<< HEAD
->>>>>>> 275291f115c89012317b82471d1e04d6f55b6de3
-=======
->>>>>>> 796758f06df0f71f28472421f7124de758fd2221
+
     def customize
         render :customize
     end
@@ -101,14 +83,6 @@ def items
     def previousorders
         render :previousorders
     end
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-end
->>>>>>> 796758f06df0f71f28472421f7124de758fd2221
-
-=======
->>>>>>> 7def8cf46bd3bde5bcbd1284de6e77d4df1ab5e7
 
     def items
         @items = Product.all
@@ -126,7 +100,6 @@ end
 
     def cart 
         render :cart
-
     end
 
 
@@ -153,7 +126,3 @@ end
     end
 
 end
-<<<<<<< HEAD
-=======
-
->>>>>>> 796758f06df0f71f28472421f7124de758fd2221
