@@ -4,7 +4,6 @@ class PagesController < ApplicationController
     end
 
     def giftmessage
-        @giftmessage = GiftMessage.new
         render :giftmessage
     end
 
