@@ -25,3 +25,7 @@ Rails.application.routes.draw do
   get 'mycart', to: 'pages#cart', as: 'cart'
   get 'donate', to: 'pages#donate', as: 'donate'
   get 'sizechart', to: 'pages#sizechart', as: 'sizechart'
+<<<<<<< HEAD
+end
+=======
+>>>>>>> 796758f06df0f71f28472421f7124de758fd2221
