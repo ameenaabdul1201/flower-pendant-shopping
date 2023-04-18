@@ -26,4 +26,8 @@ Rails.application.routes.draw do
   get 'donate', to: 'pages#donate', as: 'donate'
   post 'donate', to: 'pages#adddonate'
   get 'sizechart', to: 'pages#sizechart', as: 'sizechart'
+<<<<<<< HEAD
+=======
+
+>>>>>>> df75577d24dbb3a62e2c7c3e6de772edfa105b29
 end
