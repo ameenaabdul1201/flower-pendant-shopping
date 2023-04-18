@@ -11,12 +11,12 @@ class PagesController < ApplicationController
     def admin_home
         render :adminhome
     end
-    
+
     def product_details
         @product_details = Product.all
         render :product_details
     end
-    
+
     def edit
         @product = Product.find(params[:id])
         render :productedit
@@ -44,8 +44,8 @@ class PagesController < ApplicationController
             flash[:success] = 'Product Creation Successful!'
             redirect_to product_details_url
         else
-          flash.now[:error] = 'product creation failed'
-          render :newproduct, status: :unprocessable_entity
+            flash.now[:error] = 'product creation failed'
+            render :newproduct, status: :unprocessable_entity
         end
     end
 
@@ -108,6 +108,18 @@ class PagesController < ApplicationController
         @donate = Donate.new
         render :donate
     end
+
+    def adddonate
+        @donate = Donate.new(params.require(:donate).permit(:name,:feedback, :amount))
+        if @donate.save
+            flash[:success] = 'Donated Successfully!'
+            redirect_to items_url
+          else
+            flash.now[:error] = 'Donation failed'
+            render :donate, status: :unprocessable_entity
+        end
+    end
+
 
 
     def sizechart
