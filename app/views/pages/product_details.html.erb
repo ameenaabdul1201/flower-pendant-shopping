@@ -4,6 +4,7 @@
         <th>Product_Name</th>
         <th>Product_Price</th>
         <th>Availability</th>
+        <th>Image</th>
         <th></th>
         <th></th>
     </thead>
@@ -12,10 +13,15 @@
             <td style='text-align:left'><%= product.product_name%></td>
             <td><%= product.product_price%></td>
             <td><%= product.quantity%></td>
+            <td>
+                <% if product.product_image.attached? %>
+                    <%= image_tag product.product_image,class: 'w-100 d-block mx-auto', style: 'max-width: 8rem;'%>
+                <%end%>
+            </td>
             <td><%= link_to "Update",edit_product_path(product)%></td>
             <td><%= button_to "remove", destroy_product_path(product), method: :delete, data: { turbo: false }%></td>
         </tr>
     <%end%>
 </table>
 <div><%= link_to "Add new product", new_product_path,class: 'btn btn-primary'%> </div> <br/>
-<div><%= link_to "Back", admin_home_path%> </div> <br/>
+<div><%= link_to "Back", admin_home_path%></div><br/>

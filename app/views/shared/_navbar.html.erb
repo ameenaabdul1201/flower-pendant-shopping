@@ -1,30 +1,56 @@
 <nav class="navbar navbar-expand-lg bg-info navbar-dark">
+  
   <div class="container-fluid">
     <a class="navbar-brand" href="#"><%= image_tag 'LOGO.png', class: 'w-100', style: 'max-width: 4rem;'%></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+   
     <div class="collapse navbar-collapse" id="navbarNavDropdown">
       <ul class="navbar-nav">
+        <% if user_signed_in? %>
+          <% if current_user.admin_user == false%>
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="https:localhost:3000/items"><b>Home</b></a>
+          <%= link_to 'Home', items_path, class: "nav-link" %>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link" href="#"><b>Birth Month Pendant</b></a>
+          <%= link_to 'Birth Month Pendant', birthmonth_path, class: 'nav-link' %>
         </li>
+        
         <li class="nav-item">
-          <a class="nav-link" href="#"><b>Donate</b></a>
+          <%= link_to 'Donate', donate_path, class: 'nav-link' %>
         </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <b>My Profile</b>
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Update Info</a></li>
-            <li><a class="dropdown-item" href="#">Previous Orders</a></li>
-            <li><a class="dropdown-item" href="#">SignOut</a></li>
-          </ul>
+
+        <li class="nav-item">
+          <%= link_to 'Customization Requests', request_admin_path, class: "nav-link" %>
         </li>
+
+        <li class="nav-item">
+          <%= link_to 'My Cart', cart_path,class: 'nav-link' %>
+        </li>
+
+        <%end%>
+        
+        <li class="nav-item">
+          <%= link_to "Hi, #{current_user.email}", edit_user_registration_path,class: "nav-link #{active_class(edit_user_registration_path)} btn btn-link" %>
+        </li>
+          
+        <li class="nav-item">
+          <%= button_to 'Sign Out', destroy_user_session_path,method: :delete, data: { turbo: false }, class: 'nav-link btn btn-link' %>
+        </li>
+
+        <% else %>
+
+          <li class="nav-item">
+            <%= link_to 'Sign In', new_user_session_path,class: "nav-link #{active_class(new_user_session_path)} btn btn-link" %>
+          </li>
+          
+          <li class="nav-item">
+            <%= link_to 'Sign Up', new_user_registration_path,class: "nav-link #{active_class(new_user_registration_path)} btn btn-link" %>
+          </li>
+        
+        <% end %>
       </ul>
     </div>
   </div>

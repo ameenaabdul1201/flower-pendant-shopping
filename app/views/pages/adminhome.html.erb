@@ -1,12 +1,40 @@
 <div class="container" style="border-style:solid; text-align: center; border: 5px solid #ebede9; margin: 6% 0%">
     <div class="row" style = 'padding : 3%;margin: 0% 10% 0% 10%'>
-        <div class= "col-sm-3">
-                <%= link_to 'Customer Details', class:'btn btn-primary'%>
-        </div>
-        <div class= "col-sm-3">
-                <%= link_to 'Product Details',product_details_path,class:'btn btn-primary'%>
-        </div>
-        <div class= "col-sm-3">
-                <%= link_to "User's Home Page",items_path,class:'btn btn-primary'%>
 </div>
+
+        <div class="container-fluid mt-3", style='text-align:center; padding: 0% 0% 8% 0%'> 
+        <div class="row">
+                <div class="col-sm-4">
+                        <%= image_tag "user.png",class: 'w-100 d-block mx-auto', style: 'max-width: 10rem;'%>
+                        <br/>
+                        <%= link_to "Customer Details", customer_details_path, class: 'btn-btn primary'%>
+                </div>
+
+                <div class="col-sm-4">
+                        <%= image_tag "home.png",class: 'w-100 d-block mx-auto', style: 'max-width: 12rem; max-height: 10rem'%>
+                        <br/>
+                        <%= link_to "User's Home Page",items_path, class: 'btn-btn primary'%>
+                </div>
+
+                <div class="col-sm-4">
+                        <%= image_tag "products.jpeg",class: 'w-100 d-block mx-auto', style: 'max-width: 13rem;'%>
+                        <br/>
+                        <%= link_to "Product Details",product_details_path, class: 'btn-btn primary'%>
+                </div>
+
+                <div class= "col-sm-4">
+                <%= image_tag "donate.png",class: 'w-100 d-block mx-auto', style: 'max-width: 13rem;'%>
+                        <br/>
+                        <%= link_to "Donations",donation_details_path, class: 'btn-btn primary'%>
+                </div>
+
+                <div class="col-sm-4">
+                        <%= image_tag "request.png",class: 'w-100 d-block mx-auto', style: 'max-width: 10rem;'%>
+                        <br/>
+                        <%= link_to "User Requests",request_admin_path, class: 'btn-btn primary'%>
+                </div>
+        </div>
+</div>
+
+                
 
