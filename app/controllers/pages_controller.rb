@@ -1,5 +1,18 @@
+ ramya-admin-user-pages
 class PagesController < ApplicationController
 def admin_home
+class PagesController < ApplicationController 
+
+    def home
+        render :home 
+    end
+
+    def giftmessage
+        render :giftmessage
+    end
+
+    def admin_home
+
         render :adminhome
     end
     def product_details
@@ -50,7 +63,11 @@ def createproduct
         flash[:success] = 'The item was successfully destroyed.'
         redirect_to product_details_url, status: :see_other
     end
+ ramya-admin-user-pages
         def customize
+
+    def customize
+ main
         render :customize
     end
 
@@ -96,7 +113,6 @@ def items
 
     def cart 
         render :cart
-
     end
 
 
@@ -109,4 +125,8 @@ def items
     def sizechart
         render :sizechart
     end
+ ramya-admin-user-pages
 end
+
+end
+ main

@@ -26,4 +26,8 @@ Rails.application.routes.draw do
   get 'mycart', to: 'pages#cart', as: 'cart'
   get 'donate', to: 'pages#donate', as: 'donate'
   get 'sizechart', to: 'pages#sizechart', as: 'sizechart'
+ ramya-admin-user-pages
+
+
+main
 end
