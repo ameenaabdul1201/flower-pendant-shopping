@@ -110,6 +110,16 @@ def items
     def birthmonth
         render :birthmonth
     end
+    def addbirthmonth 
+        @birthmonth = Cart.new(params.require(:birthmonth).permit(:month,:shape,:size,:message))
+        if @birthmonth.save 
+            flash[:success] = 'Added to Cart'
+            redirect_to items_url
+        else  
+            flash.now[error] = 'error'
+            render :birthmonth, status: :unprocessable_entity
+        end
+end
 
     def cart 
         render :cart
