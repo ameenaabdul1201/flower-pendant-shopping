@@ -13,7 +13,7 @@ module ApplicationHelper
 
   def active_class(path)
     if request.path == path
-      'active'
+      return 'active'
     else
       ''
     end

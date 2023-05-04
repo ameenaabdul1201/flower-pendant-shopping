@@ -1,0 +1,7 @@
+<h1> Edit Request</h1>
+<%= bootstrap_form_with model: @request, url: update_request_path(@request), method: :patch, data: { turbo: false } do |f| %>
+  <%= f.text_field :comment %>
+  <%= f.submit "Update" %>
+<% end %>
+
+<div style='margin:2% 0% 0% 0%'><%= link_to "Back to requests",request_admin_path%></div>

@@ -3,6 +3,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  admin_user             :boolean          default(FALSE)
 #  email                  :string           default(""), not null
 #  encrypted_password     :string           default(""), not null
 #  remember_created_at    :datetime
@@ -19,6 +20,16 @@
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  
+  has_one(
+    :cart,
+    class_name:  'Cart',
+    foreign_key: 'user_id',
+    inverse_of:  :user,
+    dependent:   :destroy
+  )
+  
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+
 end

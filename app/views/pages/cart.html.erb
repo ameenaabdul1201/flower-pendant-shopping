@@ -1,26 +1,25 @@
-<div class="container" style="border-style:solid;  border: 3px solid #ebede9; margin: 10% 0% 2% 0%">
-    <div class="row" style = 'padding : 2%'>
-        <div class= "col-sm-2">
-            <%= image_tag '1.0.jpg',class: 'w-100 d-block mx-auto', style: 'max-width: 20rem;'%>
-        </div>
-
-        <div class="col-sm-2">
-            <p style= 'margin: 0% 0% 0% 0%; color: #5fafb5; font-size : 20px'>
-                <b>Product Name</b>
-            </p>
-
-            <p style='font-size : 20px; color: #4d423d'> 
-                <%=%>$
-            </p>
-
-            <p style='font-size : 20px; color: #4d423d'> 
-                <%=%>Quantity :
-            </p>
-        </div>
-    </div>
-</div>
-
-<div style= 'float:right'><%= link_to "Buy now", class: 'btn btn-primary'%> </div> <br/>
-<div style= 'float:right'><%= link_to "Add a gift message", giftmessage_path, class: 'btn btn-secondary'%> </div>
+<h2 style='margin:5% 0% 3% 0%'>My Cart</h2>
+<table class="table table-hover" style='text-align:center'>  
+    <thead style= 'background-color :grey ;color: white;'>
+        <th>Product Name</th>
+        <th>Product_Price</th>
+        <th>Image</th>
+        <th></th>
+        <th></th>
+    </thead>
+        <% @cart.products.each do |product|%>
+        <tr>
+            <td style='text-align:center'><%= product.product_name%></td>
+            <td><%= product.product_price%></td>
+            <td>
+                <% if product.product_image.attached? %>
+                    <%= image_tag product.product_image,class: 'w-100 d-block mx-auto', style: 'max-width: 8rem;'%>
+                <%end%>
+            </td>
+            <td><%= button_to "remove", remove_from_cart_path(product), method: :delete, data: { turbo: false }%></td>
+        </tr>
+    <%end%>
+</table>
+<div style= 'float:right'><%= link_to "Buy now",payment_path, class: 'btn btn-primary'%> </div> <br/>
 <div class="col-sm-6"><%= link_to "Back to shop", items_path%> </div>
 

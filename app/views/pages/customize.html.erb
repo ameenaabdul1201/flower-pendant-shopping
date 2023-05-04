@@ -7,30 +7,17 @@
 
 <div class="col-sm-6">
     <p style= 'margin: 20% 20% 0% 0%; font-size : 20px'>
-    <%= bootstrap_form_with model: @customize, url: customize_path, method: :post, data: { turbo: false } do |f| %>
+    <%= bootstrap_form_with model: @request, url: customize_path, method: :post, data: { turbo: false } do |f| %>
+        <%= f.text_field :fullname%>
         <%= f.text_field :flower%>
         <%= f.text_field :shape %>
+        <%= f.text_field :size%>
+        <%= link_to "size chart", sizechart_path%>
 
-        <p style='margin: 1% 0%'>Size : <%= link_to "size chart", sizechart_path%></p>
-        <div class="form-check" style='margin : 0% 10%'>
-            <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
-            <label class="form-check-label" for="flexRadioDefault1">
-                S
-            </label>
-        </div>
-    
-        <div class="form-check" style='margin : 0% 10%'>
-            <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" checked>
-            <label class="form-check-label" for="flexRadioDefault2">
-                L
-            </label>
-        </div>
         <br/>
 
-        Quantity : 1 <br>
-        <div class="row" style='margin : 0% 20%' >
-            <div class="col-sm-6"><%= link_to "Add to Cart", cart_path,class: 'btn btn-primary'%> </div>
-            <div class="col-sm-6"><%= link_to "Wishlist",wishlist_path,class: 'btn btn-primary'%></div>
+        <div class="row" style='margin : 10% 0%' >
+            <div class="col-sm-6"><%= f.submit "Request", class: 'btn btn-primary'%> </div>
         </div>
         <br/>
 

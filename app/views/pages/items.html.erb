@@ -7,7 +7,10 @@
         <div class="row">
             <% @items.each do |item| %>
                 <div class="col-sm-3">
-                    <%= image_tag '1.0.jpg',class: 'w-100 d-block mx-auto', style: 'max-width: 13rem;'%>
+                    <% if item.product_image.attached? %>
+                    <%= image_tag item.product_image,class: 'w-100 d-block mx-auto', style: 'max-width: 13rem;'%>
+                    <%end%>
+                    <br/>
                     <p style= 'margin: 0% 0% 0% 0%'> 
                         <%= link_to item.product_name, item_path(item) %>
                     </p>

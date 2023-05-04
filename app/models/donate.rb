@@ -10,4 +10,6 @@
 #  updated_at :datetime         not null
 #
 class Donate < ApplicationRecord
+    validates :name, presence: true
+    validates :feedback, presence: true
 end

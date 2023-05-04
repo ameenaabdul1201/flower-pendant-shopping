@@ -1,0 +1,28 @@
+<h2 style='margin:5% 0% 3% 0%'>Requests</h2>
+<table class="table table-hover" style='text-align:center'>  
+    <thead style= 'background-color :grey ;color: white;'>
+        <th>Fullname</th>
+        <th>Flower</th>
+        <th>Shape</th>
+        <th>Size</th>
+        <th>Comment</th>
+        <% if current_user.admin_user == true%>
+        <th></th>
+        <th></th>
+        <%end%>
+    </thead>
+        <% @request.each do |p|%>
+        <tr>
+            <td style='text-align:center'><%= p.fullname%></td>
+            <td style='text-align:center'><%= p.flower%></td>
+            <td style='text-align:center'><%= p.shape%></td>
+            <td style='text-align:center'><%= p.size%></td>
+            <td style='text-align:center'><%= p.comment%></td>
+            <% if current_user.admin_user == true%>
+            <td><%= link_to "Update",edit_request_path(p)%></td>
+            <td><%= button_to "remove", destroy_request_path(p), method: :delete, data: { turbo: false }%></td>
+            <%end%>
+        </tr>
+    <%end%>
+</table>
+<div><%= link_to "Back", admin_home_path%></div><br/>
