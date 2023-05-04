@@ -80,4 +80,3 @@ ameena_cart =  Cart.create!(
 ameena_cart.products << [product_1, product_2]
 
 
-

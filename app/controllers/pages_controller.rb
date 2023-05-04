@@ -1,11 +1,12 @@
 class PagesController < ApplicationController 
     before_action :authenticate_user!, except: [:home]
-
+    
     def home
         render :home 
     end 
 
     def giftmessage
+        @giftmessage = GiftMessage.new
         render :giftmessage
     end 
 
@@ -34,7 +35,7 @@ class PagesController < ApplicationController
         @donation_details = Donate.all 
         render :donation_details
     end
-
+    
     def edit
         @product = Product.find(params[:id])
         render :productedit
@@ -62,8 +63,8 @@ class PagesController < ApplicationController
             flash[:success] = 'Product Creation Successful!'
             redirect_to product_details_url
         else
-            flash.now[:error] = 'product creation failed'
-            render :newproduct, status: :unprocessable_entity
+          flash.now[:error] = 'product creation failed'
+          render :newproduct, status: :unprocessable_entity
         end
     end
 
@@ -73,7 +74,7 @@ class PagesController < ApplicationController
         flash[:success] = 'The item was successfully destroyed.'
         redirect_to product_details_url, status: :see_other
     end
-
+  
     def customize
         @product = Request.new
         render :customize
@@ -159,13 +160,17 @@ class PagesController < ApplicationController
             flash.now[error] = 'error'
             render :birthmonth, status: :unprocessable_entity
         end 
+     end
+     
+    def cart 
+        render :cart
     end
     
     def donate
         @donate = Donate.new
         render :donate
     end
-
+    
     def adddonate
         @donate = Donate.new(params.require(:donate).permit(:name,:feedback, :amount))
         if @donate.save
@@ -204,3 +209,5 @@ class PagesController < ApplicationController
     end
 end
     
+
+

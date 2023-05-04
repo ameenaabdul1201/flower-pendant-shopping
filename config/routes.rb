@@ -38,5 +38,4 @@ Rails.application.routes.draw do
   get 'customer_details', to: 'pages#customer_details', as: 'customer_details' 
   delete 'customer_details/:id', to: 'pages#destroyuser', as: 'destroy_user'
   
-
 end
