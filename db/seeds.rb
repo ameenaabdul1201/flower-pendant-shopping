@@ -30,4 +30,29 @@ Product.create!(
     product_price: 50,
     quantity: 1
 )
+admin = User.create!(
+  email: "admin@email.com",
+  password: "adminuser",
+  admin_user: true
+)
+
+ameena = User.create!(
+  email: "ameena@email.com",
+  password: "ameena"
+)
+
+keerthi = User.create!(
+  email: "keerthi@email.com",
+  password: "keerthi"
+)
+
+hema = User.create!(
+  email: "hema@email.com",
+  password: "hemasri"
+)
+
+ramya = User.create!(
+  email: "ramya@email.com",
+  password: "ramyan"
+)
 
