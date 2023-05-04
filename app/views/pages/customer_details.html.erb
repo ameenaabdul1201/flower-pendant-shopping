@@ -1,0 +1,14 @@
+<h2 style='margin:5% 0% 3% 0%'>Users</h2>
+<table class="table table-hover" style='text-align:center'>  
+    <thead style= 'background-color :grey ;color: white;'>
+        <th>Email</th>
+        <th></th>
+    </thead>
+        <% @customer_details.each do |customer|%>
+        <tr>
+            <td style='text-align:center'><%= customer.email%></td>
+            <td><%= button_to "remove", destroy_user_path(customer), method: :delete, data: { turbo: false }%></td>
+        </tr>
+    <%end%>
+</table>
+<div><%= link_to "Back", admin_home_path%></div><br/>

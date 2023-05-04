@@ -2,6 +2,7 @@
 <%= bootstrap_form_with model: @product, url: update_product_path(@product), method: :patch, data: { turbo: false } do |f| %>
   <%= f.number_field :product_price %>
   <%= f.number_field :quantity %>
+  <%= f.file_field :product_image %>
   <%= f.submit "Update" %>
 <% end %>
 
